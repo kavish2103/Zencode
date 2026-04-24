@@ -1,0 +1,632 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Set default color scheme to dark for consistency */
+html {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Scrollbar Styles */
+
+  /* Firefox */
+  * {
+    scroll-behavior: smooth;
+    scrollbar-width: 50px;
+    scrollbar-color: var(--border) var(--background);
+  }
+}
+
+/* Theme Transition Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  /* Complete scrollbar hiding class */
+  .no-scrollbar {
+    /* Firefox */
+    scrollbar-width: none;
+    /* IE 10+ */
+    -ms-overflow-style: none;
+    /* Webkit browsers (Chrome, Safari, Edge) */
+    -webkit-scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-thumb {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-corner {
+    display: none;
+  }
+
+  /* Autofill styling overrides - comprehensive approach */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus,
+  select:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  textarea:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    color: var(--foreground) !important;
+    background-color: var(--background) !important;
+    background-clip: content-box !important;
+    border-color: var(--border) !important;
+  }
+
+  /* Force autofill background to be transparent */
+  input:-webkit-autofill {
+    transition: background-color 5000s ease-in-out 0s !important;
+    -webkit-animation-name: autofill !important;
+    -webkit-animation-fill-mode: both !important;
+  }
+
+  /* Firefox autofill override */
+  input:-moz-autofill,
+  input:-moz-autofill:focus {
+    background-color: var(--background) !important;
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  /* Edge autofill override */
+  input:-ms-input-placeholder {
+    color: var(--foreground) !important;
+  }
+
+  /* Additional specificity for form inputs */
+  form input:-webkit-autofill,
+  form input:-webkit-autofill:hover,
+  form input:-webkit-autofill:focus,
+  form input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    color: var(--foreground) !important;
+    background-color: var(--background) !important;
+  }
+
+  /* Most aggressive autofill override - targets all possible states */
+  input[type="email"]:-webkit-autofill,
+  input[type="password"]:-webkit-autofill,
+  input[type="text"]:-webkit-autofill,
+  input[type="email"]:-webkit-autofill:hover,
+  input[type="password"]:-webkit-autofill:hover,
+  input[type="text"]:-webkit-autofill:hover,
+  input[type="email"]:-webkit-autofill:focus,
+  input[type="password"]:-webkit-autofill:focus,
+  input[type="text"]:-webkit-autofill:focus,
+  input[type="email"]:-webkit-autofill:active,
+  input[type="password"]:-webkit-autofill:active,
+  input[type="text"]:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 9999px var(--background) inset !important;
+    -webkit-text-fill-color: var(--foreground) !important;
+    color: var(--foreground) !important;
+    background-color: var(--background) !important;
+    background-image: none !important;
+  }
+
+  /* Theme transition utilities - only for theme-dependent properties */
+  .theme-transition {
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out,
+      border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
+  }
+
+  .theme-transition-fast {
+    transition:
+      background-color 0.15s ease-in-out,
+      color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out;
+  }
+
+  .theme-transition-slow {
+    transition:
+      background-color 0.5s ease-in-out,
+      color 0.5s ease-in-out,
+      border-color 0.5s ease-in-out,
+      box-shadow 0.5s ease-in-out;
+  }
+
+  /* Theme transition utilities that preserve existing transitions */
+  .theme-transition-preserve {
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out,
+      border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out,
+      transform 0.3s ease-in-out,
+      opacity 0.3s ease-in-out;
+  }
+
+  .theme-transition-preserve-fast {
+    transition:
+      background-color 0.15s ease-in-out,
+      color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out,
+      transform 0.15s ease-in-out,
+      opacity 0.15s ease-in-out;
+  }
+
+  .theme-transition-preserve-slow {
+    transition:
+      background-color 0.5s ease-in-out,
+      color 0.5s ease-in-out,
+      border-color 0.5s ease-in-out,
+      box-shadow 0.5s ease-in-out,
+      transform 0.5s ease-in-out,
+      opacity 0.5s ease-in-out;
+  }
+
+  /* Override for elements with existing transition classes */
+  .theme-transition-override {
+    transition: all 0.3s ease-in-out !important;
+  }
+
+  /* Animation utilities for Radix UI components */
+  .animate-in {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+
+  .animate-out {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+
+  .fade-in-0 {
+    animation-name: fade-in-0;
+  }
+
+  .fade-out-0 {
+    animation-name: fade-out-0;
+  }
+
+  .zoom-in-95 {
+    animation-name: zoom-in-95;
+  }
+
+  .zoom-out-95 {
+    animation-name: zoom-out-95;
+  }
+
+  .slide-in-from-top-2 {
+    animation-name: slide-in-from-top-2;
+  }
+
+  .slide-in-from-right-2 {
+    animation-name: slide-in-from-right-2;
+  }
+
+  .slide-in-from-bottom-2 {
+    animation-name: slide-in-from-bottom-2;
+  }
+
+  .slide-in-from-left-2 {
+    animation-name: slide-in-from-left-2;
+  }
+
+  @keyframes fade-in-0 {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-0 {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes zoom-in-95 {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes zoom-out-95 {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  @keyframes slide-in-from-top-2 {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-from-right-2 {
+    from {
+      opacity: 0;
+      transform: translateX(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-from-bottom-2 {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-from-left-2 {
+    from {
+      opacity: 0;
+      transform: translateX(-0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Global theme transition styles */
+@layer base {
+  /* Apply smooth transitions to theme-dependent properties only for specific elements */
+
+  /* Prevent transitions during initial load */
+  .theme-not-initialized *,
+  .theme-not-initialized *::before,
+  .theme-not-initialized *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Specific elements that need different transition timing */
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [tabindex] {
+    transition:
+      background-color 0.2s ease-in-out,
+      color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out,
+      box-shadow 0.2s ease-in-out;
+  }
+
+  /* Cards and containers */
+  .card,
+  [class*="card"],
+  [class*="Card"] {
+    transition:
+      background-color 0.3s ease-in-out,
+      border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
+  }
+
+  /* Icons and SVGs */
+  svg,
+  [class*="icon"],
+  [class*="Icon"] {
+    transition:
+      color 0.2s ease-in-out,
+      fill 0.2s ease-in-out,
+      stroke 0.2s ease-in-out;
+  }
+
+  /* Shadows and borders */
+  [class*="shadow"],
+  [class*="border"] {
+    transition:
+      box-shadow 0.3s ease-in-out,
+      border-color 0.3s ease-in-out;
+  }
+
+  /* Ensure hover animations work with theme transitions */
+  [class*="hover:scale"][class*="transition-all"] {
+    transition: all 0.3s ease-in-out !important;
+  }
+}
+
+/* Base layer for shadcn/ui CSS variables (for light mode) */
+@layer base {
+  :root {
+    /* --background: oklch(1 0 0); */
+    --background: #ffffff;
+    --foreground: oklch(0 0 0);
+    --card: oklch(0.985 0 0);
+    --card-foreground: oklch(0 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0 0 0);
+    --primary: oklch(0.769 0.188 70.08);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.205 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.637 0.237 25.331);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.97 0 0);
+    --ring: oklch(0.87 0 0);
+    --off: oklch(0.922 0 0);
+    --chart-1: oklch(0.769 0.188 70.08);
+    --chart-2: oklch(0.828 0.189 84.429);
+    --chart-3: oklch(0.879 0.169 91.605);
+    --chart-4: oklch(0.924 0.12 95.746);
+    --chart-5: oklch(0.962 0.059 95.617);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --font-sans: Poppins, sans-serif;
+    --font-serif: Inter, sans-serif;
+    --font-mono: Geist, sans-serif;
+    --radius: 0.625rem;
+    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+    --shadow-sm:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+    --shadow:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+    --shadow-md:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+    --shadow-lg:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-xl:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
+    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    --tracking-normal: 0em;
+    --spacing: 0.25rem;
+  }
+
+  .dark {
+    --background: oklch(0 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.769 0.188 70.08);
+    --primary-foreground: oklch(0 0 0);
+    --secondary: oklch(0.769 0.188 70.08);
+    --secondary-foreground: oklch(0 0 0);
+    --muted: oklch(0.205 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.185 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.637 0.237 25.331);
+    --destructive-foreground: oklch(0.985 0 0);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.205 0 0);
+    --ring: oklch(0.556 0 0);
+    --off: oklch(0.185 0 0);
+    --chart-1: oklch(0.555 0.163 48.998);
+    --chart-2: oklch(0.666 0.179 58.318);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.879 0.169 91.605);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.769 0.188 70.08);
+    --sidebar-primary-foreground: oklch(0 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.275 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+    --font-sans: Poppins, sans-serif;
+    --font-serif: Inter, sans-serif;
+    --font-mono: Geist, sans-serif;
+    --radius: 0.625rem;
+    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+    --shadow-sm:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+    --shadow:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+    --shadow-md:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+    --shadow-lg:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-xl:
+      0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
+    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  }
+
+  body {
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Base layer for applying default styles using CSS variables */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-off: var(--off);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Monospace override for prose containers */
+.prose-mono,
+.prose-mono * {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace !important;
+}
+
+:root,
+[data-theme] {
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+/* Hide browser's default password visibility toggle */
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-contacts-auto-fill-button {
+  display: none !important;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+
+input[type="password"]::-webkit-outer-spin-button,
+input[type="password"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* GitHub-style Heatmap Custom Classes */
+@layer utilities {
+  .bg-gh-heatmap-inactive {
+    background-color: var(--off); /* Tailwind gray-200 */
+    transition: background-color 0.3s;
+  }
+  .bg-gh-heatmap-green-1 {
+    background-color: var(--color-green-800); /* Light green */
+    transition: background-color 0.3s;
+  }
+  .bg-gh-heatmap-green-2 {
+    background-color: var(--color-green-700); /* Medium green */
+    transition: background-color 0.3s;
+  }
+  .bg-gh-heatmap-green-3 {
+    background-color: var(--color-green-600); /* Darker green */
+    transition: background-color 0.3s;
+  }
+  .bg-gh-heatmap-green-4 {
+    background-color: var(--color-green-500); /* Darkest green */
+    transition: background-color 0.3s;
+  }
+  .bg-gh-card-bg {
+    background-color: #18181b; /* Tailwind zinc-900 or custom dark */
+  }
+}
+
+.deep-glow {
+  box-shadow:
+    0 0 48px 0 rgba(80, 120, 255, 0.35),
+    0 0 0 4px rgba(80, 120, 255, 0.08);
+}
+
+body,
+html,
+* {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE 10+ */
+}
+body::-webkit-scrollbar,
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+}

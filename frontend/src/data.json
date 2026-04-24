@@ -1,0 +1,25 @@
+{
+  "user": {
+    "email": "john.doe@example.com",
+    "avatar": "https://pds.exambrowser.workers.dev/0:/website/assets/pfp.png",
+    "name": "John Doe",
+    "username": "johndoe",
+    "profileComplete": true,
+    "role": "user",
+    "emailVerified": true,
+    "solvedProblems": [
+      "60d5f1f77e8a4f001f8d1c8a",
+      "60d5f1f77e8a4f001f8d1c8b",
+      "60d5f1f77e8a4f001f8d1c8c",
+      "60d5f1f77e8a4f001f8d1c8d",
+      "60d5f1f77e8a4f001f8d1c8e"
+    ],
+    "socialProfiles": {
+      "github": "https://github.com/johndoe",
+      "linkedin": "https://linkedin.com/in/johndoe",
+      "twitter": "https://twitter.com/johndoe"
+    },
+    "isPublicProfile": true,
+    "createdAt": "2023-01-15T08:00:00Z"
+  }
+}
