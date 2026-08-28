@@ -21,7 +21,8 @@ const executeC = async (filePath, input = "") => {
   }
 
   // Original file-based execution logic
-  const outputId = path.basename(filePath).split(".")[0];
+  const actualPath = typeof filePath === "object" ? filePath.filePath : filePath;
+  const outputId = path.basename(actualPath).split(".")[0];
   const isWindows = process.platform === "win32";
   const outputExtension = isWindows ? ".exe" : ".out";
   const outputFilename = `${outputId}${outputExtension}`;
@@ -29,8 +30,8 @@ const executeC = async (filePath, input = "") => {
 
   return new Promise((resolve, reject) => {
     const compileCommand = isWindows
-      ? `gcc "${filePath}" -o "${outPath}"`
-      : `gcc "${filePath}" -o "${outPath}"`;
+      ? `gcc "${actualPath}" -o "${outPath}"`
+      : `gcc "${actualPath}" -o "${outPath}"`;
 
     // Compile first
     exec(compileCommand, (compileError, _, compileStderr) => {

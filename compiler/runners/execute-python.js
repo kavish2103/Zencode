@@ -15,7 +15,9 @@ const executePython = async (filePath, input = "") => {
 
   // Original file-based execution logic
   const pythonCmd = process.platform === "win32" ? "python" : "python3";
-  return executeWithLimits(pythonCmd, [filePath], {}, input);
+  // filePath may be an object (fileObj) with a .filePath property
+  const actualPath = typeof filePath === "object" ? filePath.filePath : filePath;
+  return executeWithLimits(pythonCmd, [actualPath], {}, input);
 };
 
 // New function for in-memory execution (serverless)

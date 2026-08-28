@@ -16,12 +16,13 @@ const executeJava = (filePath, input = "") => {
 
   // Original file-based execution logic
   // Extract the directory path and the filename (without extension)
-  const dirPath = path.dirname(filePath);
-  const fileName = path.basename(filePath, ".java");
+  const actualPath = typeof filePath === "object" ? filePath.filePath : filePath;
+  const dirPath = path.dirname(actualPath);
+  const fileName = path.basename(actualPath, ".java");
 
   return new Promise((resolve, reject) => {
     // 1. Compile the .java file. The -d flag places the .class file in the same directory.
-    const compiler = spawn("javac", [filePath, "-d", dirPath]);
+    const compiler = spawn("javac", [actualPath, "-d", dirPath]);
     let compileStderr = "";
 
     compiler.stderr.on("data", (data) => {

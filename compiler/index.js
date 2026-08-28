@@ -70,7 +70,7 @@ app.post("/compiler", async (req, res) => {
   let finalCode = code;
 
   // Use harness from frontend if provided
-  if (harness && harness.trim()) {
+  if (harness && harness.trim()) {``
     console.log("[Compiler] Using harness from frontend");
     let userCodeWithBoilerplate = code;
     if (language.toLowerCase() === "python" && problemId) {

@@ -49,7 +49,8 @@ const executeCpp = async (filePath, input = "") => {
   }
 
   // Original file-based execution logic
-  const outputId = path.basename(filePath).split(".")[0];
+  const actualPath = typeof filePath === "object" ? filePath.filePath : filePath;
+  const outputId = path.basename(actualPath).split(".")[0];
   const isWindows = process.platform === "win32";
   const outputExtension = isWindows ? ".exe" : ".out";
   const outputFilename = `${outputId}${outputExtension}`;
@@ -60,8 +61,8 @@ const executeCpp = async (filePath, input = "") => {
 
   return new Promise((resolve, reject) => {
     const compileCommand = isWindows
-      ? `g++ "${filePath}" -o "${outPath}"`
-      : `g++ "${filePath}" -o "${outPath}"`;
+      ? `g++ "${actualPath}" -o "${outPath}"`
+      : `g++ "${actualPath}" -o "${outPath}"`;
 
     console.log("[C++ Runner] Compile command:", compileCommand);
 

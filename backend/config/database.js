@@ -20,16 +20,13 @@ class DatabaseManager {
       // console.log("MongoDB URI:", mongoURI); // Debug log
 
       const options = {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-        serverSelectionTimeoutMS: 5000,
+        serverSelectionTimeoutMS: 20000,
+        connectTimeoutMS: 20000,
         socketTimeoutMS: 45000,
         maxPoolSize: 10,
         minPoolSize: 2,
         maxIdleTimeMS: 30000,
-        retryWrites: true,
-        w: "majority",
-        // Add connection event handlers
+        family: 4, // Force IPv4 to avoid IPv6 TLS issues on Windows
         bufferCommands: false,
         autoIndex: true,
       };

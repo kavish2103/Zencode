@@ -4,10 +4,10 @@
   "description": "Online Judge MERN Stack Application",
   "main": "index.js",
   "scripts": {
-    "start": "node backend/index.js",
-    "server": "nodemon backend/index.js",
+    "start": "node backend/api/index.js",
+    "server": "nodemon backend/api/index.js",
     "client": "npm run dev --prefix frontend",
-    "dev": "concurrently \"npm run server\" \"npm run frontend\"",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
     "install-client": "cd frontend && npm install",
     "install-server": "cd backend && npm install",
     "install-all": "npm install && npm run install-server && npm run install-client",

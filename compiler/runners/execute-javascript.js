@@ -14,7 +14,8 @@ const executeJavascript = async (filePath, input = "") => {
   }
 
   // Original file-based execution logic
-  return executeWithLimits("node", [filePath], {}, input);
+  const actualPath = typeof filePath === "object" ? filePath.filePath : filePath;
+  return executeWithLimits("node", [actualPath], {}, input);
 };
 
 // New function for in-memory execution (serverless)
